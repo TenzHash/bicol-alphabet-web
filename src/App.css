@@ -1,0 +1,288 @@
+:root {
+  --primary: #c62828;
+  --leaf-green: #2e7d32;
+  --bg-dark: #12141a;
+  --bg-deep: #1a1e29;
+  --text-light: #f1f2f6;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--text-light);
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-deep) 100%);
+  overflow-x: hidden;
+}
+
+.app-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Menu Screen */
+.menu-screen {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.menu-header h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #ff4141 0%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 15px;
+}
+
+.menu-header p {
+  color: #a0a0a0;
+  margin-bottom: 50px;
+  font-size: 1.1rem;
+  max-width: 600px;
+}
+
+.menu-options {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.layout-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px;
+  width: 280px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  backdrop-filter: blur(10px);
+}
+
+.layout-card-icon {
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.layout-card h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #888;
+}
+.layout-card h4 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+.layout-card p {
+  color: #aaa;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+}
+.layout-tip {
+  font-size: 0.75rem;
+  color: var(--leaf-green);
+  background: rgba(46, 125, 50, 0.1);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Grid (3 Columns on Mobile Default) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+.back-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: #888;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+}
+.minimal-title {
+  color: var(--primary);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.alphabet-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card-image-container {
+  position: relative;
+  aspect-ratio: 1/1;
+}
+.card-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.letter-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--primary);
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 900;
+  font-size: 0.8rem;
+}
+
+.card-content {
+  padding: 10px 5px;
+  text-align: center;
+}
+.card-content h3 {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* Modal UI */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: var(--bg-deep);
+  width: 100%;
+  max-width: 600px;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.modal-image-wrapper {
+  height: 300px;
+  position: relative;
+}
+.modal-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-letter-badge {
+  position: absolute;
+  bottom: -25px;
+  left: 30px;
+  background: var(--primary);
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  font-size: 2.2rem;
+  font-weight: 900;
+}
+
+.modal-info {
+  padding: 50px 30px 30px;
+}
+.modal-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.modal-header-row h2 {
+  font-size: 2.2rem;
+  color: var(--text-light);
+}
+.modal-audio-btn {
+  background: var(--primary);
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  display: flex;
+  gap: 10px;
+  font-weight: bold;
+  align-items: center;
+}
+.modal-desc {
+  color: #ccc;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Desktop Adjustment (Responds to Menu Choice) */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(var(--desktop-cols, 4), 1fr);
+    gap: 20px;
+  }
+  .alphabet-card {
+    border-radius: 18px;
+  }
+  .letter-badge {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    top: 12px;
+    left: 12px;
+  }
+  .card-content h3 {
+    font-size: 1.2rem;
+  }
+  .minimal-title {
+    font-size: 2rem;
+  }
+  .modal-image-wrapper {
+    height: 400px;
+  }
+}
